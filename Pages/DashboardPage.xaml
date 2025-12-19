@@ -1,0 +1,144 @@
+﻿<Page x:Class="LeoLombard.WPF.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Главная"
+      Background="{StaticResource PaperBrush}">
+
+    <Grid Margin="20">
+        <StackPanel>
+
+            <!-- Заголовок -->
+            <TextBlock Text="СВОДКА ПО ДЕЛАМ" 
+                       Style="{StaticResource HeaderStyle}"
+                       HorizontalAlignment="Left"
+                       Margin="0,0,0,20"/>
+
+            <!-- Информационные карточки (Деревянные таблички) -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.Resources>
+                    <!-- Стиль для карточек -->
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{StaticResource WoodLightBrush}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource WoodDarkBrush}"/>
+                        <Setter Property="BorderThickness" Value="2"/>
+                        <Setter Property="CornerRadius" Value="2"/>
+                        <Setter Property="Margin" Value="0,0,15,0"/>
+                        <Setter Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="3" Opacity="0.3"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    <!-- Стиль для цифр -->
+                    <Style TargetType="TextBlock">
+                        <Setter Property="FontFamily" Value="{StaticResource WesternFont}"/>
+                        <Setter Property="TextAlignment" Value="Center"/>
+                    </Style>
+                </Grid.Resources>
+
+                <!-- Карточка 1: Клиенты -->
+                <Border Grid.Column="0">
+                    <Grid Margin="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="👥" FontSize="36" Margin="0,0,0,10"/>
+                            <TextBlock Text="КЛИЕНТОВ" FontSize="12" Foreground="{StaticResource GoldBrush}" FontWeight="Bold"/>
+                            <TextBlock x:Name="CustomersCountText" 
+                                       Text="0" 
+                                       FontSize="32" 
+                                       FontWeight="Bold" 
+                                       Foreground="White"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Карточка 2: Залоги -->
+                <Border Grid.Column="1">
+                    <Grid Margin="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="💎" FontSize="36" Margin="0,0,0,10"/>
+                            <TextBlock Text="ЗАЛОГОВ" FontSize="12" Foreground="{StaticResource GoldBrush}" FontWeight="Bold"/>
+                            <TextBlock x:Name="PawnItemsCountText" 
+                                       Text="0" 
+                                       FontSize="32" 
+                                       FontWeight="Bold" 
+                                       Foreground="White"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Карточка 3: Активные кредиты -->
+                <Border Grid.Column="2">
+                    <Grid Margin="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="📜" FontSize="36" Margin="0,0,0,10"/>
+                            <TextBlock Text="ДОЛГОВ (АКТИВНЫХ)" FontSize="12" Foreground="{StaticResource GoldBrush}" FontWeight="Bold"/>
+                            <TextBlock x:Name="LoansCountText" 
+                                       Text="0" 
+                                       FontSize="32" 
+                                       FontWeight="Bold" 
+                                       Foreground="White"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Карточка 4: Сумма в обороте -->
+                <Border Grid.Column="3">
+                    <Grid Margin="15">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="💰" FontSize="36" Margin="0,0,0,10"/>
+                            <TextBlock Text="В ОБОРОТЕ" FontSize="12" Foreground="{StaticResource GoldBrush}" FontWeight="Bold"/>
+                            <TextBlock x:Name="TotalAmountText" 
+                                       Text="0 $" 
+                                       FontSize="22" 
+                                       FontWeight="Bold" 
+                                       Foreground="{StaticResource GoldBrush}"
+                                       FontFamily="Courier New"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+            </Grid>
+
+            <!-- Информация -->
+            <Border Background="#FFF8E1" 
+                    BorderBrush="{StaticResource WoodDarkBrush}" 
+                    BorderThickness="1" 
+                    CornerRadius="2" 
+                    Margin="0,30,0,0"
+                    Padding="20">
+                <StackPanel>
+                    <TextBlock Text="ИНФОРМАЦИЯ О ЗАВЕДЕНИИ" 
+                               FontSize="18" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource WoodDarkBrush}"
+                               FontFamily="{StaticResource WesternFont}"
+                               Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Добро пожаловать в LEO LOMBARD. Мы гарантируем честную оценку и надежное хранение ваших ценностей." 
+                               Foreground="{StaticResource WoodLightBrush}"
+                               TextWrapping="Wrap"
+                               FontSize="14"
+                               Margin="0,0,0,10"
+                               FontStyle="Italic"/>
+
+                    <TextBlock Text="Используйте панель слева, чтобы пользоваться функционалом." 
+                               Foreground="{StaticResource WoodLightBrush}"
+                               TextWrapping="Wrap"
+                               FontSize="14"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </Grid>
+</Page>

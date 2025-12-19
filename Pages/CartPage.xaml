@@ -1,0 +1,146 @@
+﻿<Page x:Class="LeoLombard.WPF.Pages.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:helpers="clr-namespace:LeoLombard.WPF.Helpers"
+      mc:Ignorable="d" 
+      Title="Корзина" Background="{StaticResource PaperBrush}">
+
+    <Page.Resources>
+        <helpers:PathConverter x:Key="PathConverter"/>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Заголовок -->
+            <RowDefinition Height="*"/>
+            <!-- Список -->
+            <RowDefinition Height="Auto"/>
+            <!-- Итого -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="КОРЗИНА" Style="{StaticResource HeaderStyle}" Margin="0,0,0,20"/>
+
+        <!-- Список товаров -->
+        <ListView x:Name="CartList" Grid.Row="1" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Карточка товара в корзине -->
+                    <Border Background="White" 
+                            CornerRadius="2" 
+                            Margin="0,0,10,15" 
+                            Padding="10"
+                            BorderBrush="{StaticResource WoodDarkBrush}"
+                            BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="4" ShadowDepth="2" Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Картинка -->
+                            <Border BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="1">
+                                <Image Source="{Binding Photo, Converter={StaticResource PathConverter}}" Width="60" Height="60" Stretch="UniformToFill"/>
+                            </Border>
+
+                            <!-- Описание -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="15,0,0,0">
+                                <TextBlock Text="{Binding Description}" 
+                                           FontWeight="Bold" 
+                                           FontSize="16" 
+                                           FontFamily="{StaticResource WesternFont}"
+                                           Foreground="{StaticResource WoodDarkBrush}"/>
+                                <TextBlock Text="{Binding CategoryName}" 
+                                           Foreground="{StaticResource WoodLightBrush}" 
+                                           FontStyle="Italic"/>
+                            </StackPanel>
+
+                            <!-- Цена -->
+                            <TextBlock Grid.Column="2" 
+                                       Text="{Binding EstimatedValue, StringFormat={}{0:N0} $}" 
+                                       VerticalAlignment="Center" 
+                                       FontWeight="Bold" 
+                                       FontSize="18" 
+                                       Margin="0,0,30,0"
+                                       Foreground="{StaticResource VelvetBrush}"
+                                       FontFamily="Courier New"/>
+
+                            <!-- Удалить (Крестик) -->
+                            <Button Grid.Column="3" Content="❌" Click="RemoveBtn_Click" 
+                                    Background="Transparent" 
+                                    BorderThickness="0" 
+                                    Foreground="#D32F2F" 
+                                    Cursor="Hand" 
+                                    ToolTip="Выбросить из мешка"
+                                    FontSize="16"
+                                    FontWeight="Bold"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Подвал с суммой и кнопкой (Деревянная доска) -->
+        <Border Grid.Row="2" 
+                Background="{StaticResource WoodLightBrush}" 
+                Padding="20" 
+                CornerRadius="2" 
+                Margin="0,20,0,0"
+                BorderBrush="{StaticResource WoodDarkBrush}"
+                BorderThickness="2">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="К ОПЛАТЕ:" 
+                               FontSize="18" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,10,0" 
+                               Foreground="{StaticResource GoldBrush}"
+                               FontFamily="{StaticResource WesternFont}"/>
+
+                    <TextBlock x:Name="TotalAmountText" 
+                               Text="0 $" 
+                               FontSize="26" 
+                               FontWeight="Bold" 
+                               Foreground="White" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,30,0"
+                               FontFamily="Courier New"/>
+
+                    <Button x:Name="CheckoutBtn" 
+                            Content="ОПЛАТИТЬ" 
+                            Click="CheckoutBtn_Click"
+                            Background="{StaticResource GoldBrush}" 
+                            Foreground="{StaticResource WoodDarkBrush}" 
+                            Padding="20,10" 
+                            FontSize="16" 
+                            BorderThickness="2" 
+                            BorderBrush="White"
+                            Cursor="Hand"
+                            FontWeight="Bold" Width="121"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Сообщение если пусто -->
+        <StackPanel x:Name="EmptyCartText" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+            <TextBlock Text="В мешке пусто..." 
+                       FontSize="24" 
+                       Foreground="{StaticResource WoodLightBrush}" 
+                       FontFamily="{StaticResource WesternFont}"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="Пора отправиться за покупками!" 
+                       FontSize="16" 
+                       Foreground="Gray" 
+                       FontStyle="Italic"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Page>

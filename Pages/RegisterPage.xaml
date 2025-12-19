@@ -1,0 +1,110 @@
+﻿<Page x:Class="LeoLombard.WPF.Pages.RegisterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Регистрация нового жителя"
+      Background="{StaticResource PaperBrush}">
+
+    <Grid>
+        <!-- Фоновый узор -->
+        <Border BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="4" Margin="10"/>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="450" Margin="0,40">
+
+                <!-- Заголовок -->
+                <Border Background="{StaticResource WoodDarkBrush}" Padding="15" Margin="0,0,0,30" CornerRadius="2">
+                    <StackPanel>
+                        <TextBlock Text="РЕГИСТРАЦИЯ" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="{StaticResource GoldBrush}" 
+                                   HorizontalAlignment="Center" 
+                                   FontFamily="{StaticResource WesternFont}"/>
+                        <TextBlock Text="Заполните данные о себе" 
+                                   FontSize="12" 
+                                   Foreground="#CCC" 
+                                   HorizontalAlignment="Center" 
+                                   FontStyle="Italic"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Форма-бланк -->
+                <Border Background="White" BorderBrush="{StaticResource WoodLightBrush}" BorderThickness="1" Padding="30">
+                    <StackPanel>
+
+                        <!-- ФИО -->
+                        <Label Content="Полное имя (ФИО):" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+                        <TextBox x:Name="FullNameBox" 
+                                 Padding="5" 
+                                 FontSize="16" 
+                                 BorderBrush="{StaticResource WoodDarkBrush}" 
+                                 BorderThickness="0,0,0,2"
+                                 Background="Transparent"
+                                 FontFamily="Courier New"
+                                 Margin="0,0,0,15"/>
+
+                        <!-- Email -->
+                        <Label Content="Почтовый адрес (Email):" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+                        <TextBox x:Name="EmailBox" 
+                                 Padding="5" 
+                                 FontSize="16" 
+                                 BorderBrush="{StaticResource WoodDarkBrush}" 
+                                 BorderThickness="0,0,0,2"
+                                 Background="Transparent"
+                                 FontFamily="Courier New"
+                                 Margin="0,0,0,15"/>
+
+                        <!-- Телефон -->
+                        <Label Content="Номер (Телефон):" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+                        <TextBox x:Name="PhoneBox" 
+                                 Padding="5" 
+                                 FontSize="16" 
+                                 BorderBrush="{StaticResource WoodDarkBrush}" 
+                                 BorderThickness="0,0,0,2"
+                                 Background="Transparent"
+                                 FontFamily="Courier New"
+                                 Margin="0,0,0,15"/>
+
+                        <!-- Пароль -->
+                        <Label Content="Пароль:" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+                        <PasswordBox x:Name="PasswordBox" 
+                                     Padding="5" 
+                                     FontSize="16" 
+                                     BorderBrush="{StaticResource WoodDarkBrush}" 
+                                     BorderThickness="0,0,0,2"
+                                     Background="Transparent"
+                                     Margin="0,0,0,5"/>
+                       
+
+                        <!-- Ошибка -->
+                        <TextBlock x:Name="ErrorText" 
+                                   Foreground="#D32F2F" 
+                                   TextWrapping="Wrap" 
+                                   Margin="0,10,0,0" 
+                                   FontWeight="Bold" 
+                                   HorizontalAlignment="Center"
+                                   FontFamily="{StaticResource WesternFont}"/>
+
+                        <!-- Кнопка -->
+                        <Button Content="ЗАРЕГИСТРИРОВАТЬСЯ" 
+                                Click="RegisterButton_Click"
+                                Height="50"
+                                Margin="0,25,0,0"/>
+
+                        <!-- Ссылка назад -->
+                        <TextBlock Text="Вернуться ко входу" 
+                                   Foreground="{StaticResource VelvetBrush}" 
+                                   Cursor="Hand" 
+                                   HorizontalAlignment="Center" 
+                                   Margin="0,20,0,0"
+                                   MouseLeftButtonDown="BackToLogin_Click"
+                                   TextDecorations="Underline"
+                                   FontFamily="{StaticResource WesternFont}"
+                                   FontStyle="Italic"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

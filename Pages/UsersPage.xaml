@@ -1,0 +1,92 @@
+﻿<Page x:Class="LeoLombard.WPF.Pages.UsersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      Title="Персонал" Background="{StaticResource PaperBrush}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="СПИСОК СОТРУДНИКОВ" Style="{StaticResource HeaderStyle}" Grid.Row="0" Margin="0,0,0,20"/>
+
+        <!-- Таблица (Стиль бухгалтерской книги) -->
+        <DataGrid x:Name="UsersGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" 
+                  ColumnHeaderHeight="40" RowHeight="45">
+            <DataGrid.Columns>
+
+                <!-- ID -->
+                <DataGridTextColumn Header="#" Binding="{Binding UserID}" Width="50">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- ФИО -->
+                <DataGridTextColumn Header="Имя и Фамилия" Binding="{Binding FullName}" Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="FontFamily" Value="{StaticResource WesternFont}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Email -->
+                <DataGridTextColumn Header="Почта (Email)" Binding="{Binding Email}" Width="180">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="FontFamily" Value="Courier New"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Роль -->
+                <DataGridTextColumn Header="Должность" Binding="{Binding RoleName}" Width="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Foreground" Value="{StaticResource WoodLightBrush}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Действия -->
+                <DataGridTemplateColumn Header="Управление" Width="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <!-- Кнопка Редактировать -->
+                                <Button Content="✎" Click="EditUser_Click" 
+                                        ToolTip="Изменить должность"
+                                        Width="30" Height="30" Padding="0"
+                                        Background="Transparent" BorderBrush="{StaticResource WoodDarkBrush}" Foreground="{StaticResource WoodDarkBrush}"/>
+
+                                <!-- Кнопка Удалить -->
+                                <Button Content="🗑" Click="DeleteUser_Click" 
+                                        ToolTip="Уволить"
+                                        Width="30" Height="30" Padding="0" Margin="10,0,0,0"
+                                        Background="Transparent" BorderBrush="#D32F2F" Foreground="#D32F2F"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+
+        </DataGrid>
+    </Grid>
+</Page>

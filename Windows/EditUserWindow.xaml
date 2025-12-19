@@ -1,0 +1,55 @@
+﻿<Window x:Class="LeoLombard.WPF.Windows.EditUserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Служебная записка" Height="400" Width="400" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PaperBrush}">
+
+    <Grid Margin="20">
+        <StackPanel>
+            <Border BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="0,0,0,2" Margin="0,0,0,20">
+                <TextBlock Text="ЛИЧНОЕ ДЕЛО СОТРУДНИКА" 
+                           FontSize="18" 
+                           FontWeight="Bold" 
+                           Foreground="{StaticResource WoodDarkBrush}"
+                           FontFamily="{StaticResource WesternFont}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+            </Border>
+
+            <TextBlock Text="Почтовый адрес (Email):" Margin="0,0,0,5" FontFamily="{StaticResource WesternFont}" FontWeight="Bold"/>
+            <TextBox x:Name="EmailBox" 
+                     Padding="5" Margin="0,0,0,15"
+                     FontFamily="Courier New" FontSize="14"
+                     BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="0,0,0,2" Background="Transparent"/>
+
+            <TextBlock Text="Телефон:" Margin="0,0,0,5" FontFamily="{StaticResource WesternFont}" FontWeight="Bold"/>
+            <TextBox x:Name="PhoneBox" 
+                     Padding="5" Margin="0,0,0,15"
+                     FontFamily="Courier New" FontSize="14"
+                     BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="0,0,0,2" Background="Transparent"/>
+
+            <TextBlock Text="Должность (Роль):" Margin="0,0,0,5" FontFamily="{StaticResource WesternFont}" FontWeight="Bold"/>
+            <ComboBox x:Name="RoleCombo" 
+                      Padding="5" Margin="0,0,0,30" 
+                      DisplayMemberPath="RoleName" 
+                      SelectedValuePath="RoleID"
+                      Height="35"
+                      FontFamily="{StaticResource WesternFont}" FontWeight="Bold"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="ПРИНЯТЬ" Click="SaveBtn_Click" 
+                        Width="120" Height="40" 
+                        Background="{StaticResource WoodLightBrush}" 
+                        Foreground="{StaticResource GoldBrush}" 
+                        BorderThickness="2" BorderBrush="{StaticResource WoodDarkBrush}"
+                        FontFamily="{StaticResource WesternFont}" FontWeight="Bold"/>
+
+                <Button Content="ОТМЕНА" Click="CancelBtn_Click" 
+                        Width="100" Height="40" 
+                        Background="Transparent" BorderThickness="0" 
+                        Foreground="{StaticResource WoodDarkBrush}"
+                        FontFamily="{StaticResource WesternFont}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

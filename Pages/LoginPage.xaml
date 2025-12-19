@@ -1,0 +1,140 @@
+﻿<Page x:Class="LeoLombard.WPF.Pages.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:gif="https://github.com/XamlAnimatedGif/XamlAnimatedGif"
+      Title="LeoLombard - Авторизация"
+      Background="{StaticResource PaperBrush}">
+
+    <Grid>
+        <!-- ФОНОВАЯ ГИФКА (Через библиотеку XamlAnimatedGif) -->
+        <!-- Opacity 0.15 делает её прозрачной, чтобы не мешать чтению -->
+        <Image gif:AnimationBehavior.SourceUri="/Images/coins.gif"
+               Stretch="UniformToFill"
+               Opacity="0.15"
+               IsHitTestVisible="False"/>
+
+        <!-- ФОНОВЫЙ УЗОР (Рамка) -->
+        <Border BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="4" Margin="10"/>
+
+        <!-- КОНТЕНТ ПО ЦЕНТРУ -->
+        <StackPanel VerticalAlignment="Center" 
+                    HorizontalAlignment="Center" 
+                    Width="420">
+
+            <!-- Вывеска (Рамка) -->
+            <Border Background="{StaticResource PaperBrush}" 
+                    BorderBrush="{StaticResource WoodDarkBrush}" 
+                    BorderThickness="2" 
+                    Padding="20" 
+                    CornerRadius="2"
+                    Margin="0,0,0,30">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.3"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <!-- Заголовок -->
+                    <TextBlock Text="LEO LOMBARD" 
+                               Style="{StaticResource HeaderStyle}"
+                               FontSize="36" 
+                               Margin="0,0,0,10"/>
+
+                    <!-- Подзаголовок -->
+                    <TextBlock Text="ЗАЛОГОВОЙ ДОМ" 
+                               FontSize="14" 
+                               FontWeight="Bold"
+                               Foreground="{StaticResource WoodLightBrush}" 
+                               TextAlignment="Center" 
+                               FontFamily="{StaticResource WesternFont}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Основная форма -->
+            <Border Background="White" BorderBrush="{StaticResource WoodLightBrush}" BorderThickness="1" Padding="25">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="0" Opacity="0.2"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <!-- Email -->
+                    <Label Content="Ваша почта (Email):" 
+                           Foreground="{StaticResource WoodDarkBrush}"
+                           FontFamily="{StaticResource WesternFont}"
+                           FontWeight="Bold"
+                           Margin="0,0,0,5"/>
+                    <TextBox x:Name="EmailTextBox" 
+                             Padding="5" 
+                             Margin="0,0,0,15" 
+                             FontSize="16"
+                             BorderThickness="0,0,0,2"
+                             BorderBrush="{StaticResource WoodDarkBrush}"
+                             Background="Transparent"
+                             Height="35"
+                             FontFamily="Courier New"/>
+
+                    <!-- Пароль -->
+                    <Label Content="Пароль:" 
+                           Foreground="{StaticResource WoodDarkBrush}"
+                           FontFamily="{StaticResource WesternFont}"
+                           FontWeight="Bold"
+                           Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="PasswordBox" 
+                                 Padding="5" 
+                                 Margin="0,0,0,25" 
+                                 FontSize="16"
+                                 BorderThickness="0,0,0,2"
+                                 BorderBrush="{StaticResource WoodDarkBrush}"
+                                 Background="Transparent"
+                                 Height="35"/>
+
+                    <!-- Кнопка входа -->
+                    <Button x:Name="LoginButton" 
+                            Content="ВХОД" 
+                            Click="LoginButton_Click"
+                            Height="50"
+                            Margin="0,10,0,15"/>
+
+                    <!-- Ссылка на регистрацию -->
+                    <TextBlock Text="Впервые здесь? ЗАРЕГИСТРИРОВАТЬСЯ" 
+                               HorizontalAlignment="Center" 
+                               Margin="0,10,0,0" 
+                               Foreground="{StaticResource VelvetBrush}" 
+                               FontFamily="{StaticResource WesternFont}"
+                               FontStyle="Italic"
+                               TextDecorations="Underline"
+                               Cursor="Hand"
+                               MouseLeftButtonDown="RegisterLink_Click"/>
+
+                    <!-- Сообщение об ошибке -->
+                    <TextBlock x:Name="ErrorMessage" 
+                               Foreground="#D32F2F" 
+                               FontWeight="Bold"
+                               TextWrapping="Wrap" 
+                               TextAlignment="Center"
+                               Margin="0,15,0,0"
+                               MinHeight="20"
+                               FontFamily="{StaticResource WesternFont}"/>
+                </StackPanel>
+            </Border>
+            <Border BorderBrush="{StaticResource GoldBrush}" 
+                    BorderThickness="2" 
+                    Background="#FFF8E1"
+                    CornerRadius="2"
+                    Padding="15" Height="114">
+                <StackPanel>
+                    <TextBlock Text="ДЛЯ ПРОВЕРКИ" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource WoodDarkBrush}"
+                               FontFamily="{StaticResource WesternFont}"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="АДМИН: admin@leolombard.ru" FontSize="12" FontFamily="Courier New" Margin="0,2"/>
+                    <TextBlock Text="МЕНЕДЖЕР: manager@leolombard.ru" FontSize="12" FontFamily="Courier New" Margin="0,2"/>
+                    <TextBlock Text="ПОЛЬЗОВАТЕЛЬ: asfaf@.com" FontSize="12" FontFamily="Courier New" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Информация для тестирования -->
+
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,154 @@
+﻿<Window x:Class="LeoLombard.WPF.Windows.LoanWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Долговая расписка" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource PaperBrush}">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.ColumnSpan="2" BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="0,0,0,2" Margin="0,0,0,20">
+            <TextBlock Text="ДОГОВОР ЗАЙМА" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       Foreground="{StaticResource WoodDarkBrush}" 
+                       FontFamily="{StaticResource WesternFont}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+        </Border>
+
+        <!-- ЛЕВАЯ КОЛОНКА: Выбор данных -->
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,20,0">
+
+            <Label Content="1. ЗАЕМЩИК (Клиент) *" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+            <ComboBox x:Name="CustomerCombo" 
+                      DisplayMemberPath="FullName" 
+                      SelectedValuePath="CustomerID"
+                      Padding="5" Margin="0,0,0,15"
+                      SelectionChanged="CustomerCombo_SelectionChanged"
+                      Height="35"
+                      FontFamily="{StaticResource WesternFont}"/>
+
+            <Label Content="2. ЗАЛОГ (Предмет) *" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+            <ComboBox x:Name="ItemCombo" 
+                      DisplayMemberPath="Description" 
+                      SelectedValuePath="ItemID"
+                      Padding="5" Margin="0,0,0,5"
+                      SelectionChanged="ItemCombo_SelectionChanged"
+                      Height="35"
+                      FontFamily="{StaticResource WesternFont}"/>
+            <TextBlock x:Name="ItemValueText" Text="Оценка: -" Foreground="{StaticResource VelvetBrush}" Margin="5,0,0,20" FontSize="12" FontStyle="Italic"/>
+
+            <Label Content="3. СУММА ЗАЙМА ($) *" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+            <TextBox x:Name="AmountBox" Padding="5" Margin="0,0,0,15" TextChanged="Calculate_TextChanged" FontFamily="Courier New" FontSize="16" FontWeight="Bold"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <Label Content="4. СРОК (дней) *" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+                    <TextBox x:Name="TermBox" Text="30" Padding="5" Margin="0,0,0,15" TextChanged="Calculate_TextChanged" FontFamily="Courier New" FontSize="16"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <Label Content="СТАВКА (% в день)" FontWeight="Bold" FontFamily="{StaticResource WesternFont}"/>
+                    <TextBox x:Name="RateBox" Text="0.5" Padding="5" Margin="0,0,0,15" TextChanged="Calculate_TextChanged" FontFamily="Courier New" FontSize="16"/>
+                </StackPanel>
+            </Grid>
+
+        </StackPanel>
+
+        <!-- ПРАВАЯ КОЛОНКА: Итоги (Лист расчетов) -->
+        <Border Grid.Row="1" Grid.Column="1" 
+                Background="White" 
+                CornerRadius="2" 
+                Padding="20" 
+                BorderBrush="{StaticResource WoodDarkBrush}" 
+                BorderThickness="2" 
+                VerticalAlignment="Top">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="3" Opacity="0.2"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <TextBlock Text="УСЛОВИЯ ВОЗВРАТА" 
+                           FontWeight="Bold" FontSize="16" 
+                           Margin="0,0,0,15" 
+                           TextAlignment="Center" 
+                           Foreground="{StaticResource WoodDarkBrush}"
+                           FontFamily="{StaticResource WesternFont}"/>
+
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Text="Дата выдачи:" Foreground="Gray"/>
+                    <TextBlock x:Name="DateIssuedText" Text="-" HorizontalAlignment="Right" FontWeight="Bold" FontFamily="Courier New"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Text="Дата возврата:" Foreground="Gray"/>
+                    <TextBlock x:Name="DateDueText" Text="-" HorizontalAlignment="Right" FontWeight="Bold" FontFamily="Courier New"/>
+                </Grid>
+
+                <Separator Margin="0,10" Background="{StaticResource WoodDarkBrush}"/>
+
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Text="На руки:" FontSize="14" FontFamily="{StaticResource WesternFont}"/>
+                    <TextBlock x:Name="ResultAmountText" Text="0 $" HorizontalAlignment="Right" FontWeight="Bold" FontSize="14" FontFamily="Courier New"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <TextBlock Text="Налог (проценты):" FontSize="14" Foreground="{StaticResource VelvetBrush}" FontFamily="{StaticResource WesternFont}"/>
+                    <TextBlock x:Name="ResultInterestText" Text="0 $" HorizontalAlignment="Right" FontWeight="Bold" Foreground="{StaticResource VelvetBrush}" FontSize="14" FontFamily="Courier New"/>
+                </Grid>
+
+                <Separator Margin="0,10" Background="{StaticResource WoodDarkBrush}"/>
+
+                <Grid>
+                    <TextBlock Text="ВСЕГО К ВОЗВРАТУ:" FontWeight="Bold" FontSize="14" FontFamily="{StaticResource WesternFont}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TotalResultText" Text="0 $" HorizontalAlignment="Right" FontWeight="Bold" FontSize="20" Foreground="{StaticResource GoldBrush}" FontFamily="Courier New"/>
+                </Grid>
+
+                <TextBlock Text="* При неуплате долга в срок, залог переходит в собственность заведения." 
+                           TextWrapping="Wrap" FontSize="10" Foreground="Gray" FontStyle="Italic" Margin="0,20,0,0" TextAlignment="Center"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- КНОПКИ -->
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="ОТМЕНА" 
+                    IsCancel="True"
+                    Width="200" 
+                    Height="40" 
+                    Margin="0,0,10,0"
+                    Background="Transparent" 
+                    BorderBrush="{StaticResource WoodDarkBrush}"
+                    Foreground="{StaticResource WoodDarkBrush}"
+                    FontFamily="{StaticResource WesternFont}"/>
+
+            <Button Content="✍ ПОДПИСАТЬ" 
+                    Click="SaveButton_Click"
+                    Width="150" 
+                    Height="40" 
+                    Background="{StaticResource WoodLightBrush}" 
+                    Foreground="{StaticResource GoldBrush}" 
+                    FontWeight="Bold" 
+                    BorderThickness="2"
+                    BorderBrush="{StaticResource WoodDarkBrush}"
+                    FontFamily="{StaticResource WesternFont}"/>
+        </StackPanel>
+    </Grid>
+</Window>

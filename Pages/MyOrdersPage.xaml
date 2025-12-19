@@ -1,0 +1,128 @@
+﻿<Page x:Class="LeoLombard.WPF.Pages.MyOrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:helpers="clr-namespace:LeoLombard.WPF.Helpers"
+      mc:Ignorable="d" 
+      Title="Архив сделок" Background="{StaticResource PaperBrush}">
+
+    <Page.Resources>
+        <helpers:PathConverter x:Key="PathConverter"/>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="ИСТОРИЯ СДЕЛОК" Style="{StaticResource HeaderStyle}" Grid.Row="0" Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="OrdersList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Карточка заказа (Чек) -->
+                        <Border Background="White" 
+                                BorderBrush="{StaticResource WoodDarkBrush}" 
+                                BorderThickness="1" 
+                                Margin="0,0,0,20" 
+                                Padding="20">
+                            <!-- Эффект "мятой бумаги" (тень) -->
+                            <Border.Effect>
+                                <DropShadowEffect Color="Black" Direction="320" ShadowDepth="3" Opacity="0.2" BlurRadius="5"/>
+                            </Border.Effect>
+
+                            <StackPanel>
+                                <!-- Шапка чека -->
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <!-- Дата -->
+                                        <Border Background="{StaticResource WoodLightBrush}" Padding="8,4" Margin="0,0,10,0" CornerRadius="2">
+                                            <TextBlock Text="{Binding OrderDateString}" Foreground="{StaticResource GoldBrush}" FontWeight="Bold" FontFamily="Courier New"/>
+                                        </Border>
+                                        <!-- Номер -->
+                                        <TextBlock Text="{Binding OrderID, StringFormat={}СДЕЛКА №{0}}" 
+                                                   VerticalAlignment="Center" 
+                                                   Foreground="{StaticResource WoodDarkBrush}" 
+                                                   FontWeight="Bold"
+                                                   FontFamily="{StaticResource WesternFont}"/>
+                                    </StackPanel>
+
+                                    <!-- Сумма -->
+                                    <TextBlock Grid.Column="1" 
+                                               Text="{Binding TotalAmount, StringFormat={}{0:N0} $}" 
+                                               HorizontalAlignment="Right" 
+                                               FontWeight="Bold" 
+                                               FontSize="20" 
+                                               Foreground="{StaticResource VelvetBrush}"
+                                               FontFamily="{StaticResource WesternFont}"/>
+                                </Grid>
+
+                                <!-- Линия отрыва -->
+                                <Separator Background="{StaticResource WoodDarkBrush}" Margin="0,0,0,10"/>
+
+                                <!-- Список товаров -->
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="60"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Фото -->
+                                                <Border BorderBrush="{StaticResource WoodDarkBrush}" BorderThickness="1">
+                                                    <Image Source="{Binding Photo, Converter={StaticResource PathConverter}}" Width="50" Height="50" Stretch="UniformToFill"/>
+                                                </Border>
+
+                                                <!-- Название -->
+                                                <TextBlock Grid.Column="1" 
+                                                           Text="{Binding Description}" 
+                                                           VerticalAlignment="Center" 
+                                                           Margin="15,0" 
+                                                           TextTrimming="CharacterEllipsis"
+                                                           FontFamily="Courier New"
+                                                           FontSize="14"/>
+
+                                                <!-- Цена товара -->
+                                                <TextBlock Grid.Column="2" 
+                                                           Text="{Binding EstimatedValue, StringFormat={}{0:N0} $}" 
+                                                           VerticalAlignment="Center" 
+                                                           Foreground="{StaticResource WoodLightBrush}"
+                                                           FontWeight="Bold"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Пустое состояние -->
+        <StackPanel x:Name="EmptyText" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+            <TextBlock Text="Вы еще ничего не приобрели, партнер." 
+                       FontSize="20" 
+                       Foreground="{StaticResource WoodLightBrush}" 
+                       FontFamily="{StaticResource WesternFont}"
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,10"/>
+            <TextBlock Text="Загляните в Каталог!" 
+                       FontSize="16" 
+                       Foreground="Gray" 
+                       HorizontalAlignment="Center" 
+                       FontStyle="Italic"/>
+        </StackPanel>
+    </Grid>
+</Page>
